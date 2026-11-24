@@ -101,6 +101,13 @@ canvas.flow{position:fixed;inset:0;width:100vw;height:100vh;display:block;pointe
 .btn-accent{background:var(--accent);color:#16202c}
 .btn-accent:hover{background:#f0b938}
 .hero .textlink{color:var(--link);font-weight:600}
+.btn-outline{border:1.5px solid var(--ink);color:var(--ink);padding:11.5px 20.5px}
+.btn-outline:hover{background:var(--ink);color:var(--bg)}
+.notice{background:var(--tint);border-bottom:1px solid var(--hair)}
+.notice .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-top:11px;padding-bottom:11px;font:500 15px/1.45 var(--sans);color:var(--ink-2)}
+.notice b{color:var(--ink)}
+.notice a{color:var(--link);font-weight:600}
+.notice .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
 .aaai-panel{align-self:start;border-left:1px solid var(--hair);padding-left:40px}
 .aaai-id{display:block;color:var(--ink);text-decoration:none;margin-bottom:26px}
 .aaai-id img{display:block;width:250px;max-width:100%;height:auto;margin-bottom:16px}
@@ -270,6 +277,13 @@ footer a{color:var(--link)}
 
 <main id="top">
 
+<div class="notice" role="region" aria-label="Announcements">
+  <div class="wrap">
+    <span><span class="dot" aria-hidden="true"></span><b>Submissions due December 1, 2026 (AoE).</b> <a href="https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence">Submit on OpenReview</a></span>
+    <span><b>Area chairs and reviewers wanted.</b> <a href="https://forms.gle/FusayUA6rFunbmVv7">Self-nominate here</a></span>
+  </div>
+</div>
+
 <div class="hero">
   <div class="wrap">
     <div>
@@ -279,6 +293,7 @@ footer a{color:var(--link)}
       <p class="opening">Your team has a benchmark score for an agent. Is that enough to decide whether to deploy it in your setting? Evaluators and practitioners audit two shared cases together, one in industrial maintenance and one in software engineering. No measurement background is assumed.</p>
       <div class="actions">
         <a class="btn btn-accent" href="https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence">Submit on OpenReview</a>
+        <a class="btn btn-outline" href="https://forms.gle/FusayUA6rFunbmVv7">Volunteer as AC or reviewer</a>
         <a class="textlink" href="#call">Read the call for participation</a>
       </div>
     </div>
