@@ -65,7 +65,7 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr,120px) + 16px)}
 html{background:var(--bg)}
 body{margin:0;background:transparent;color:var(--ink);font:17px/1.65 var(--sans)}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
@@ -77,8 +77,8 @@ p{margin:0 0 1em}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.005em}
 
 /* ---------- header ---------- */
-.masthead{background:var(--bg);border-bottom:1px solid var(--hair)}
-.masthead .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;min-height:68px;padding-top:10px;padding-bottom:10px}
+.masthead{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--hair)}
+.masthead > .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 32px;min-height:68px;padding-top:10px;padding-bottom:10px}
 .b2e{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 19px/1 var(--sans);letter-spacing:-.01em}
 .b2e svg{width:32px;height:32px;flex:none;color:var(--navy)}
 nav.site ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px;font:500 15px/1 var(--sans)}
@@ -103,7 +103,7 @@ canvas.flow{position:fixed;inset:0;width:100vw;height:100vh;display:block;pointe
 .hero .textlink{color:var(--link);font-weight:600}
 .btn-outline{border:1.5px solid var(--ink);color:var(--ink);padding:11.5px 20.5px}
 .btn-outline:hover{background:var(--ink);color:var(--bg)}
-.notice{background:var(--tint);border-bottom:1px solid var(--hair)}
+.notice{background:var(--tint);border-top:1px solid var(--hair)}
 .notice .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-top:11px;padding-bottom:11px;font:500 15px/1.45 var(--sans);color:var(--ink-2)}
 .notice b{color:var(--ink)}
 .notice a{color:var(--link);font-weight:600}
@@ -173,6 +173,12 @@ section.tint table.bt .case-meta{background:#fff}
 table.dates{max-width:40rem}
 table.dates td:first-child{width:55%}
 
+/* faq */
+dl.faq{max-width:46em;margin:0;border-top:2px solid var(--rule)}
+dl.faq dt{font:600 18px/1.35 var(--serif);color:var(--ink);margin:0;padding-top:18px}
+dl.faq dd{margin:6px 0 0;padding-bottom:18px;border-bottom:1px solid var(--hair);color:var(--ink-2)}
+dl.faq dd:last-of-type{border-bottom:0}
+
 ul.topics{columns:2;column-gap:3rem;padding-left:1.1em}
 ul.topics li{break-inside:avoid}
 
@@ -232,6 +238,12 @@ footer a{color:var(--link)}
 }
 @media (max-width:700px){
   body{font-size:16.5px}
+  .masthead > .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:2px;min-height:0;padding-top:8px;padding-bottom:2px}
+  nav.site{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+  nav.site::-webkit-scrollbar{display:none}
+  nav.site ul{flex-wrap:nowrap;white-space:nowrap;gap:0 20px}
+  nav.site a{padding:8px 0}
+  .notice .wrap{gap:2px 16px;padding-top:7px;padding-bottom:7px;font-size:13.5px}
   .wrap{padding:0 18px}
   .hero .wrap{padding-top:44px;padding-bottom:44px}
   section{padding:52px 0}
@@ -269,21 +281,21 @@ footer a{color:var(--link)}
         <li><a href="#cases">Cases</a></li>
         <li><a href="#call">Call for Participation</a></li>
         <li><a href="#dates">Dates</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#organizers">Organizers</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
+  <div class="notice" role="region" aria-label="Announcements">
+    <div class="wrap">
+      <span><span class="dot" aria-hidden="true"></span><b>Submissions due <s class="old">December 1</s> December 7, 2026 (AoE).</b> <a href="https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence">Submit on OpenReview</a></span>
+      <span><b>Area chairs and reviewers wanted.</b> <a href="https://forms.gle/FusayUA6rFunbmVv7">Self-nominate here</a></span>
+    </div>
+  </div>
 </header>
 
 <main id="top">
-
-<div class="notice" role="region" aria-label="Announcements">
-  <div class="wrap">
-    <span><span class="dot" aria-hidden="true"></span><b>Submissions due <s class="old">December 1</s> December 7, 2026 (AoE).</b> <a href="https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence">Submit on OpenReview</a></span>
-    <span><b>Area chairs and reviewers wanted.</b> <a href="https://forms.gle/FusayUA6rFunbmVv7">Self-nominate here</a></span>
-  </div>
-</div>
 
 <div class="hero">
   <div class="wrap">
@@ -389,6 +401,7 @@ footer a{color:var(--link)}
     <div class="body">
     <div class="prose">
       <p>We expect 100 to 150 participants. We invite evaluation researchers, benchmark builders, and agent developers; maintenance, reliability, and software engineers; plant operators; applied AI engineers; safety assurance and human factors researchers; and students. No measurement background is assumed. The Bridge is open to all AAAI-27 registrants; those who submit are placed in audit teams first.</p>
+      <p><b>Please join us in Montréal if you can.</b> The audits are worked out in teams across the two days, and the Bridge works best with evaluators and practitioners in the same room. If you cannot travel, please <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/">register as an AAAI-27 remote attendee</a>.</p>
     </div>
 
     <h3>How to take part</h3>
@@ -407,14 +420,12 @@ footer a{color:var(--link)}
           <td data-label="What to include">AAAI-27 format, non-archival. Published work is welcome.</td>
           <td data-label="Leads to">A lightning talk and poster</td>
         </tr>
-        <!-- Remote option hidden for now:
         <tr>
           <th scope="row">Statement of interest, remote</th>
           <td data-label="Length" class="num">1 page</td>
-          <td data-label="What to include">For those who cannot travel.</td>
+          <td data-label="What to include">For those who cannot travel. Please register as an AAAI-27 remote attendee.</td>
           <td data-label="Leads to">Reviewing the draft audits online</td>
         </tr>
-        -->
       </tbody>
     </table>
 
@@ -437,7 +448,7 @@ footer a{color:var(--link)}
     <h3>Submission guidelines</h3>
     <ul class="prose">
       <li>Submit through <a href="https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence">OpenReview</a> by December 7, 2026 (AoE). Notifications will be sent on December 13, 2026.</li>
-      <li><b>AAAI-27 registration is required</b> for every accepted submission, both statements of interest and papers.</li>
+      <li><b>AAAI-27 registration is required to attend in person.</b> Papers must be presented in person. If you cannot travel, register as an AAAI-27 remote attendee. See the <a href="#faq">FAQ</a> for details and student rates.</li>
       <li>Papers use the AAAI-27 format; see the <a href="https://aaai.org/authorkit27/">AAAI-27 author kit</a>.</li>
       <li>Submissions are non-archival: they are not published in the AAAI-27 proceedings, and published work is welcome.</li>
       <li>New OpenReview profiles without an institutional email address can take time to be approved, so create your profile early.</li>
@@ -463,6 +474,34 @@ footer a{color:var(--link)}
     </table>
     <h3 id="program">Program</h3>
     <p class="prose">Two days, in person, February 16–17, 2027. The detailed program is TBD and will be posted here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap sec">
+    <h2>FAQ</h2>
+    <div class="body">
+    <dl class="faq">
+      <dt id="faq-attend">Should I attend in person?</dt>
+      <dd>Yes, if you can. The audits are worked out in teams across the two days in Montréal, and in-person participation is the best way to take part. If you cannot travel, please <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/">register as an AAAI-27 remote attendee</a>.</dd>
+
+      <dt id="faq-register">Do I need to register for AAAI-27?</dt>
+      <dd>Yes. Anyone attending in Montréal, including anyone presenting a paper, needs an <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/">AAAI-27 registration</a>. If you cannot travel, please <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/">register as an AAAI-27 remote attendee</a>.</dd>
+
+      <dt id="faq-remote">Can I take part without traveling to Montréal?</dt>
+      <dd>Yes. Please <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/">register as an AAAI-27 remote attendee</a> and submit a <a href="#call">remote statement of interest</a>. Remote attendees cannot present; all presentations are in person.</dd>
+
+      <dt id="faq-present">Can I present my paper remotely?</dt>
+      <dd>No. All lightning talks and posters are presented in person. If you cannot travel, a co-author or colleague can present for you, but they must hold an AAAI-27 registration.</dd>
+
+      <dt id="faq-student">How much is registration for students?</dt>
+      <dd>Student registration for the Bridge Program only is $45 if booked on or before December 15, 2026. For rates that include the main technical conference, and for other options, see the <a href="https://aaai.org/conference/aaai/aaai-27/aaai-27-registration/">AAAI-27 registration page</a>.</dd>
+
+      <dt id="faq-volunteer">Is there support for students attending the main conference?</dt>
+      <dd>Yes. Students attending the main conference can apply to the <a href="https://aaai.org/conference/aaai/aaai-27/student-scholar-volunteer-program/">AAAI-27 Student Scholar Volunteer Program</a>. You must be an AAAI member and must not have registered yet, so apply before you register.</dd>
+    </dl>
     </div>
   </div>
 </section>
@@ -594,6 +633,14 @@ footer a{color:var(--link)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var h=document.querySelector('.masthead'); if(!h) return;
+  function set(){document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px');}
+  set(); window.addEventListener('resize',set);
+  if(window.ResizeObserver) new ResizeObserver(set).observe(h);
+})();
+</script>
 <script>
 /* Page background: graph paper with a row of benchmark bars along the bottom.
    Bars rise and fall like repeated runs; a dashed threshold marks what must hold before deployment,
